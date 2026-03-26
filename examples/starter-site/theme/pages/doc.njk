@@ -1,0 +1,7 @@
+{% extends "layouts/base.njk" %}
+{% block content %}
+<article class="card">
+  <h1>{{ doc.title }}</h1>
+  {{ doc.bodyHtml | safe }}
+</article>
+{% endblock %}

@@ -1,0 +1,9 @@
+{
+  "bodyHtml": "<p>Welcome to Siteplane.</p><p>Run marketing sites, blogs, and docs through stable CLI/API workflows. Preview every change, then publish or roll back with confidence.</p>",
+  "id": "page_home",
+  "path": "/",
+  "siteId": "site_primary",
+  "slug": "home",
+  "template": "page",
+  "title": "Home"
+}

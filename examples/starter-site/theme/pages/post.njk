@@ -1,0 +1,8 @@
+{% extends "layouts/base.njk" %}
+{% block content %}
+<article class="card">
+  <h1>{{ post.title }}</h1>
+  {% if post.summary %}<p class="meta">{{ post.summary }}</p>{% endif %}
+  {{ post.bodyHtml | safe }}
+</article>
+{% endblock %}

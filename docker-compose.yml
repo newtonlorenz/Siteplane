@@ -1,0 +1,17 @@
+# Optional only: the default Siteplane quickstart does not use Docker or Postgres.
+# The current local runtime stores state and release artifacts on disk under ./storage.
+# This service is kept for experimental adapter work outside the default onboarding path.
+services:
+  experimental-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agent_cms
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

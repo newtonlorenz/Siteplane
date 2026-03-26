@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta.title }}</title>
+  {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
+  <link rel="stylesheet" href="/assets/styles/site.css">
+</head>
+<body>
+  <header>
+    <p class="meta">{{ site.settings.title }}{% if site.settings.tagline %} · {{ site.settings.tagline }}{% endif %}</p>
+    <nav>
+      {% for item in navigation %}
+      <a href="{{ item.href }}">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p class="meta">Built with Siteplane</p>
+  </footer>
+</body>
+</html>

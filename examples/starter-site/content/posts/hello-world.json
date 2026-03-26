@@ -1,0 +1,9 @@
+{
+  "bodyHtml": "<p>The system is ready for its first real post.</p>",
+  "id": "post_hello_world",
+  "publishedAt": null,
+  "siteId": "site_primary",
+  "slug": "hello-world",
+  "summary": "The first blog post.",
+  "title": "Hello World"
+}

@@ -1,0 +1,142 @@
+{
+  "name": "siteplane",
+  "surface": "cli-first",
+  "default_output": "json",
+  "config_file": ".siteplane/config.json",
+  "http_api": {
+    "openapi_path": "/api/openapi",
+    "auth": {
+      "api": ["bearer_token", "agent_cms_session_cookie"],
+      "ops_ui": ["agent_cms_session_cookie"]
+    }
+  },
+  "local_runtime": {
+    "database_required": false,
+    "storage_root": "./storage"
+  },
+  "references": [
+    "docs/reference/api.md",
+    "docs/reference/cli.md",
+    "docs/agents/getting-started.md"
+  ],
+  "commands": [
+    {
+      "name": "auth bootstrap",
+      "description": "Bootstrap the first admin user and save a CLI token locally.",
+      "required_options": ["email", "password"]
+    },
+    {
+      "name": "site inspect",
+      "description": "Return site counts and current live release information."
+    },
+    {
+      "name": "pages list",
+      "description": "List current page item views, including draft or published status plus current and published revision IDs."
+    },
+    {
+      "name": "pages upsert",
+      "description": "Create or update a page draft from a JSON file.",
+      "required_options": ["input"]
+    },
+    {
+      "name": "posts list",
+      "description": "List current blog post item views, including draft or published status plus current and published revision IDs."
+    },
+    {
+      "name": "posts upsert",
+      "description": "Create or update a blog post draft from a JSON file.",
+      "required_options": ["input"]
+    },
+    {
+      "name": "docs list",
+      "description": "List current docs item views, including draft or published status plus current and published revision IDs."
+    },
+    {
+      "name": "docs upsert",
+      "description": "Create or update a docs page draft from a JSON file.",
+      "required_options": ["input"]
+    },
+    {
+      "name": "navigation get",
+      "description": "Read the current navigation item view, including draft or published status plus current and published revision IDs."
+    },
+    {
+      "name": "navigation apply",
+      "description": "Replace the navigation tree from JSON input.",
+      "required_options": ["input"]
+    },
+    {
+      "name": "site-settings get",
+      "description": "Read site title, tagline, and canonical URL settings."
+    },
+    {
+      "name": "site-settings put",
+      "description": "Update the fixed site-settings schema from JSON input. Accepted keys are title, tagline, and canonicalUrl; unsupported keys are rejected.",
+      "required_options": ["input"]
+    },
+    {
+      "name": "theme list",
+      "description": "List current theme file item views, including draft or published status plus current and published revision IDs."
+    },
+    {
+      "name": "theme get-file",
+      "description": "Read a versioned theme file by logical path.",
+      "required_options": ["path"]
+    },
+    {
+      "name": "theme put-file",
+      "description": "Write a draft revision for a theme file, including templates, CSS, and static JS or image assets.",
+      "required_options": ["path"],
+      "content_sources": ["content", "content-file", "stdin"]
+    },
+    {
+      "name": "assets list",
+      "description": "List uploaded asset item views, including draft or published status plus current and published revision IDs."
+    },
+    {
+      "name": "assets upload",
+      "description": "Upload a managed asset file.",
+      "required_options": ["file"]
+    },
+    {
+      "name": "previews list",
+      "description": "List preview releases and preview URLs."
+    },
+    {
+      "name": "previews create",
+      "description": "Build an immutable preview release."
+    },
+    {
+      "name": "releases list",
+      "description": "List live and rollback-capable release records."
+    },
+    {
+      "name": "releases publish",
+      "description": "Build and promote a live release."
+    },
+    {
+      "name": "releases rollback",
+      "description": "Point the live site to a prior release and restore the corresponding published pointers while leaving newer draft work intact.",
+      "required_options": ["id", "yes"]
+    },
+    {
+      "name": "backups list",
+      "description": "List backup bundles and their recovery status."
+    },
+    {
+      "name": "backups create",
+      "description": "Create a site-level backup bundle."
+    },
+    {
+      "name": "backups restore",
+      "description": "Restore a prior backup bundle.",
+      "required_options": ["id", "yes"]
+    }
+  ],
+  "safety_rules": [
+    "Inspect state before editing.",
+    "Preview before publishing when possible.",
+    "Use rollback for bad publishes.",
+    "Use backup restore for broad site recovery."
+  ]
+}
